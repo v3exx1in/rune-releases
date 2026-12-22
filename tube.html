@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Rune: видео</title>
+<style>html,body{margin:0;height:100%;background:#000}iframe{width:100%;height:100%;border:0;display:block}</style></head><body><script>
+// Телефонная версия Rune открывает YouTube через эту страницу: у неё обычный https-адрес, и YouTube видит, кто показывает видео.
+// Сама страница только передаёт команды плеера туда и обратно.
+const q = new URLSearchParams(location.search), v = q.get('v') || '', YT = 'https://www.youtube.com';
+if (/^[\w-]{11}$/.test(v) && parent !== window) {
+  q.delete('v'); const f = document.createElement('iframe');
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.src = `${YT}/embed/${v}?${q}`; f.title = 'Видео песни';
+  f.onload = () => f.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', '*');
+  addEventListener('message', e => { if (typeof e.data !== 'string') return; if (e.source === parent) f.contentWindow?.postMessage(e.data, '*'); else if (e.origin === YT) parent.postMessage(e.data, '*'); });
+  document.body.append(f);
+}
+</script></body></html>
