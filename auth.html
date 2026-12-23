@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'"><title>Вход в Rune</title>
+<style>html{color-scheme:dark;background:#0d1416;color:#eef6f6;font:17px/1.5 system-ui,sans-serif}body{min-height:90vh;display:grid;place-content:center;justify-items:center;text-align:center;margin:0;padding:24px}h1{font-size:28px;margin:0 0 8px}p{margin:0 0 24px;color:#a9bcbe}a{background:#ffd18f;color:#2a1c05;font-weight:600;padding:14px 28px;border-radius:28px;text-decoration:none}</style></head>
+<body><h1>Почти готово</h1><p>Вернитесь в Rune, чтобы закончить вход.</p><a id="go">Открыть Rune</a><script>
+// Google и GitHub возвращают сюда одноразовый код. Страница никуда его не отправляет, а только передаёт программе Rune на этом же устройстве.
+const q = location.search; history.replaceState(null, '', location.pathname);
+if (q.length > 1) { document.getElementById('go').href = 'rune://auth' + q; location.href = 'rune://auth' + q; } else { document.querySelector('p').textContent = 'Эту страницу открывает сама программа Rune во время входа.'; document.getElementById('go').remove(); }
+</script></body></html>
